@@ -17,20 +17,20 @@ providers:
     config: { max_tokens: 8192, temperature: 1 }
 
 prompts:
-  - id: file://arms/baseline.js
+  - id: file://arms/baseline.ts
     label: baseline (no skill)
-  - id: file://arms/caveman.js
+  - id: file://arms/caveman.ts
     label: caveman
-  - id: file://arms/ponytail.js
+  - id: file://arms/ponytail.ts
     label: ponytail
 
 defaultTest:
   assert:
     - type: javascript
-      value: file://loc.js
+      value: file://loc.ts
       metric: code_loc
     - type: javascript
-      value: file://correctness.js
+      value: file://correctness.ts
       metric: correct
 
 tests:

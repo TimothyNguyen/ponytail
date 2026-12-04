@@ -93,10 +93,10 @@ over-build and blocked tasks, can cost more on large completion-forced agentic r
 
 | File | Metric | Behavior |
 |------|--------|----------|
-| `loc.js` | `loc` | Measurement - always passes, records line count |
-| `correctness.js` | `correct` | Gate - fails if generated code doesn't work |
+| `loc.ts` | `loc` | Measurement - always passes, records line count |
+| `correctness.ts` | `correct` | Gate - fails if generated code doesn't work |
 
-`correctness.js` extracts fenced code blocks and runs per-task checks (spawns Python/Node for email, debounce, CSV; structural regex for React and FastAPI). A broken one-liner that scores great on LOC will fail on correctness.
+`correctness.ts` extracts fenced code blocks and runs per-task checks (spawns Python/Node for email, debounce, CSV; structural regex for React and FastAPI). A broken one-liner that scores great on LOC will fail on correctness.
 
 > **Note:** The React countdown and FastAPI rate-limit checks are keyword/structural only (no runtime execution), so they verify plausible structure rather than full correctness. The email, debounce, and CSV checks execute the code.
 

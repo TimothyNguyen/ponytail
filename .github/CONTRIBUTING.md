@@ -43,8 +43,8 @@ If your task isn't in `tasks.py` yet, add it with a `good` and a `bad` reference
 proves the scorer catches the difference.
 
 Rule text lives in `AGENTS.md` and `skills/ponytail/SKILL.md`. Keep the copies in sync
-(`node scripts/check-rule-copies.js`) and regenerate `.openclaw/` with
-`node scripts/build-openclaw-skills.js`.
+(`node scripts/check-rule-copies.ts`) and regenerate `.openclaw/` with
+`node scripts/build-openclaw-skills.ts`.
 
 ## Everything else
 
@@ -52,8 +52,8 @@ Bug fixes in hooks, installers, adapters, and docs don't need a benchmark. Befor
 
 ```bash
 npm test
-node scripts/check-rule-copies.js
-node scripts/check-versions.js
+node scripts/check-rule-copies.ts
+node scripts/check-versions.ts
 ```
 
 Keep the PR to one change and link the issue it fixes.
@@ -63,10 +63,10 @@ Keep the PR to one change and link the issue it fixes.
 When changing the compact rule text, keep the agent copies aligned:
 
 ```bash
-node scripts/check-rule-copies.js
+node scripts/check-rule-copies.ts
 npm test
 ```
 
-The OpenClaw skill package (`.openclaw/skills/`) is generated from `skills/`; rerun `node scripts/build-openclaw-skills.js` after changing a skill, the test suite fails if it is stale. To publish the skills to ClawHub, run `clawhub login` once, then `node scripts/publish-openclaw-skills.js` (it publishes all six at the `package.json` version; pass `--dry-run` to preview).
+The OpenClaw skill package (`.openclaw/skills/`) is generated from `skills/`; rerun `node scripts/build-openclaw-skills.ts` after changing a skill, the test suite fails if it is stale. To publish the skills to ClawHub, run `clawhub login` once, then `node scripts/publish-openclaw-skills.ts` (it publishes all six at the `package.json` version; pass `--dry-run` to preview).
 
 The correctness benchmark spawns Python for email and CSV checks; `python3` is tried before `python`. CSV checks need `pandas` installed locally.
