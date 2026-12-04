@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.check.json",
+  "compilerOptions": {
+    "strictNullChecks": false
+  },
+  "include": [
+    "tests/*.test.ts",
+    "pi-extension/test"
+  ]
+}

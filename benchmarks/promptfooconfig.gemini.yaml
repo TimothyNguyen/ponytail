@@ -10,18 +10,18 @@ providers:
     config: { maxOutputTokens: 8192 }
 
 prompts:
-  - id: file://arms/baseline.js
+  - id: file://arms/baseline.ts
     label: baseline (no skill)
-  - id: file://arms/ponytail.js
+  - id: file://arms/ponytail.ts
     label: ponytail
 
 defaultTest:
   assert:
     - type: javascript
-      value: file://loc.js
+      value: file://loc.ts
       metric: code_loc
     - type: javascript
-      value: file://correctness.js
+      value: file://correctness.ts
       metric: correct
 
 tests:

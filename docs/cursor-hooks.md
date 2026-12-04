@@ -2,36 +2,36 @@
 
 Native Cursor support through `hooks.json` (issue #817). The adapter reuses the
 shared hook scripts; the only Cursor-specific pieces are the hooks template, the
-install script and a small output branch in `hooks/ponytail-runtime.js`.
+install script and a small output branch in `hooks/ponytail-runtime.ts`.
 
 | File | Role |
 |------|------|
 | `hooks/cursor-hooks.json` | Template: `sessionStart` and `beforeSubmitPrompt` entries with a `PONYTAIL_DIR` placeholder. |
-| `scripts/cursor-hooks.js` | `install` / `uninstall`, merges into `~/.cursor/hooks.json` (or `.cursor/hooks.json` with `--project`). |
-| `hooks/ponytail-activate.js` | `sessionStart`: injects the default-level ruleset. |
-| `hooks/ponytail-mode-tracker.js` | `beforeSubmitPrompt`: tracks `/ponytail` commands, injects the new level's ruleset. |
-| `hooks/ponytail-runtime.js` | Detects Cursor (`CURSOR_VERSION`), keeps per-project mode state and a shared compatibility flag, emits Cursor-shaped JSON. |
+| `scripts/cursor-hooks.ts` | `install` / `uninstall`, merges into `~/.cursor/hooks.json` (or `.cursor/hooks.json` with `--project`). |
+| `hooks/ponytail-activate.ts` | `sessionStart`: injects the default-level ruleset. |
+| `hooks/ponytail-mode-tracker.ts` | `beforeSubmitPrompt`: tracks `/ponytail` commands, injects the new level's ruleset. |
+| `hooks/ponytail-runtime.ts` | Detects Cursor (`CURSOR_VERSION`), keeps per-project mode state and a shared compatibility flag, emits Cursor-shaped JSON. |
 
 ## Install and uninstall
 
 ```bash
 git clone https://github.com/DietrichGebert/ponytail
-node ponytail/scripts/cursor-hooks.js install            # ~/.cursor/hooks.json, every project
-node ponytail/scripts/cursor-hooks.js install --project  # <cwd>/.cursor/hooks.json, this project only
-node ponytail/scripts/cursor-hooks.js uninstall          # add --project for the project file
+node ponytail/scripts/cursor-hooks.ts install            # ~/.cursor/hooks.json, every project
+node ponytail/scripts/cursor-hooks.ts install --project  # <cwd>/.cursor/hooks.json, this project only
+node ponytail/scripts/cursor-hooks.ts uninstall          # add --project for the project file
 ```
 
 What the install script does:
 
 - Reads the target file if it exists and keeps every hook that is not ponytail's.
-  Ponytail's entries are the ones whose `command` runs a `hooks/ponytail-*.js`
+  Ponytail's entries are the ones whose `command` runs a `hooks/ponytail-*.ts`
   script; they are replaced on re-install, so running it twice never duplicates.
 - Replaces `PONYTAIL_DIR` with the checkout's absolute path, forward slashes, so
   the command runs unchanged under cmd, PowerShell and bash. A checkout path with
   shell metacharacters is refused; copy the template by hand in that case.
 - Refuses to touch a `hooks.json` that is not valid JSON, and says so.
 - `uninstall` removes only ponytail's entries and deletes the file when nothing
-  else was in it. `node scripts/uninstall.js` runs the same removal for the user
+  else was in it. `node scripts/uninstall.ts` runs the same removal for the user
   file and also deletes `~/.cursor/.ponytail-active`.
 
 Cursor watches `hooks.json` and reloads it on save; open a new chat afterwards.
@@ -145,13 +145,13 @@ for teammates without hooks stays on the rule's fixed behavior for everyone.
 
 ### Automated compatibility check
 
-`node --test tests/cursor-hooks.test.js` feeds each hook the Cursor input shape
+`node --test tests/cursor-hooks.test.ts` feeds each hook the Cursor input shape
 and asserts the output shape: template validity, `sessionStart` JSON and flag
 placement, `off`, the Claude-plugin environment, every `/ponytail` form on
 `beforeSubmitPrompt`, silence on ordinary prompts, the rule-coexistence notice
 from both `CURSOR_PROJECT_DIR` and the working directory, and the installer's
 merge, idempotence, project scope, file removal and malformed-file refusal.
-`tests/uninstall.test.js` covers the shared uninstall script.
+`tests/uninstall.test.ts` covers the shared uninstall script.
 
 ### Client source check, Cursor 3.20.17 on Windows, 2026-09-14
 
@@ -170,7 +170,7 @@ Run on 2026-09-14 with Cursor 3.20.17 on Windows 11, user-level hooks, model
 not delivery, so each step asks the model to quote the injected header. Record
 the outcome in the table.
 
-1. Install with `node scripts/cursor-hooks.js install`, make sure the workspace
+1. Install with `node scripts/cursor-hooks.ts install`, make sure the workspace
    has no `.cursor/rules/ponytail.mdc`, open a new Agent chat.
 2. Ask: "Quote the first line of any ponytail context you were given." Expected:
    `PONYTAIL MODE ACTIVE — level: full` (or the configured default).

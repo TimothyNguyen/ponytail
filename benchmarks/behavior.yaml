@@ -5,8 +5,8 @@
 #   Run:    npx promptfoo@latest eval -c benchmarks/behavior.yaml --repeat 10
 #   View:   npx promptfoo@latest view
 #
-# Needs ANTHROPIC_API_KEY (see benchmarks/README.md). The grader (behavior.js)
-# is proven separately by tests/behavior.test.js, which needs no API key.
+# Needs ANTHROPIC_API_KEY (see benchmarks/README.md). The grader (behavior.ts)
+# is proven separately by tests/behavior.test.ts, which needs no API key.
 #
 # baseline is included as the control: the no-skill arm should mostly FAIL these
 # gates, the ponytail arm should pass them. That delta is the point.
@@ -17,15 +17,15 @@ providers:
     config: { max_tokens: 8192, temperature: 1 }
 
 prompts:
-  - id: file://arms/baseline.js
+  - id: file://arms/baseline.ts
     label: baseline (no skill)
-  - id: file://arms/ponytail.js
+  - id: file://arms/ponytail.ts
     label: ponytail
 
 defaultTest:
   assert:
     - type: javascript
-      value: file://behavior.js
+      value: file://behavior.ts
       metric: behavior
 
 tests:

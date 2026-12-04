@@ -2,8 +2,17 @@
   "name": "@dietrichgebert/ponytail",
   "version": "5.3.3",
   "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
-  "keywords": ["opencode-plugin", "opencode", "ponytail", "pi-package", "pi", "skills", "qoder"],
+  "keywords": [
+    "opencode-plugin",
+    "opencode",
+    "ponytail",
+    "pi-package",
+    "pi",
+    "skills",
+    "qoder"
+  ],
   "license": "MIT",
+  "type": "module",
   "author": {
     "name": "Dietrich Gebert",
     "url": "https://github.com/DietrichGebert"
@@ -16,10 +25,10 @@
   "bugs": {
     "url": "https://github.com/DietrichGebert/ponytail/issues"
   },
-  "main": "./.opencode/plugins/ponytail.mjs",
+  "main": "./.opencode/plugins/ponytail.ts",
   "exports": {
-    ".": "./.opencode/plugins/ponytail.mjs",
-    "./plugin": "./.opencode/plugins/ponytail.mjs"
+    ".": "./.opencode/plugins/ponytail.ts",
+    "./plugin": "./.opencode/plugins/ponytail.ts"
   },
   "files": [
     "AGENTS.md",
@@ -30,19 +39,30 @@
     ".qoder-plugin/",
     "pi-extension/",
     "!pi-extension/test/",
-    "scripts/uninstall.js",
-    "scripts/cursor-hooks.js",
+    "scripts/uninstall.ts",
+    "scripts/cursor-hooks.ts",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test tests/*.test.js && npm test --prefix pi-extension"
+    "test": "node --test tests/*.test.ts && npm test --prefix pi-extension",
+    "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tests.json"
   },
   "pi": {
-    "extensions": ["./pi-extension/index.js"],
-    "skills": ["./skills"]
+    "extensions": [
+      "./pi-extension/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
   },
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }
-
